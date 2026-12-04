@@ -1,0 +1,15 @@
+# Never bake secrets or local data into the image
+.env
+keys/
+*.db
+chroma_db/
+
+# Not needed inside the container
+.venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+screenshots/
+Dockerfile
+docker-compose.yml

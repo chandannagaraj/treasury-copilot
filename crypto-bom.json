@@ -1,0 +1,44 @@
+{
+  "application": "Treasury Copilot (demo project, made-up data only)",
+  "format_note": "A simple Cryptography Bill of Materials (CBOM): an inventory of the cryptography this application uses and where.",
+  "assets": [
+    {
+      "component": "Audit trail signatures",
+      "purpose": "Make each approval record tamper-evident",
+      "algorithm": "ML-DSA-65",
+      "standard": "NIST FIPS 204",
+      "quantum_safe": true,
+      "notes": "Post-quantum digital signature. Library: Python cryptography (version 48 or later)."
+    },
+    {
+      "component": "Audit trail signatures (hybrid partner)",
+      "purpose": "Second signature on every record, for defence in depth",
+      "algorithm": "Ed25519",
+      "standard": "RFC 8032",
+      "quantum_safe": false,
+      "notes": "Classical signature that a large quantum computer could break. Kept alongside ML-DSA so a flaw in either one alone does not break the trail."
+    },
+    {
+      "component": "Audit trail hash chain",
+      "purpose": "Link each record to the one before it",
+      "algorithm": "SHA-256",
+      "standard": "NIST FIPS 180-4",
+      "quantum_safe": true,
+      "notes": "Considered adequate against quantum attacks for this use."
+    },
+    {
+      "component": "Data in transit (browser to app, app to AI provider)",
+      "purpose": "Protect traffic on the network",
+      "algorithm": "TLS, provided by the hosting platform and the AI provider",
+      "standard": "Not controlled by this application",
+      "quantum_safe": "unknown",
+      "notes": "Check whether the hosting platform supports hybrid post-quantum key exchange (ML-KEM). This is outside the application code."
+    }
+  ],
+  "crypto_agility": "All signing and verification code is in crypto_service.py. The algorithms in use are listed in ACTIVE_SUITE, so switching algorithms is a one-line change.",
+  "known_limitations": [
+    "Private keys are stored in a local folder for the demo. A real system would use a managed key vault or an HSM.",
+    "No key rotation or key revocation is implemented yet.",
+    "This project does not encrypt stored data. ML-KEM (FIPS 203) would be the standard to look at for that."
+  ]
+}

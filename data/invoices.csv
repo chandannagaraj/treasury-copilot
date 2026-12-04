@@ -1,0 +1,8 @@
+invoice_id,party,type,currency,amount,due_date
+INV-1001,Acme Imports (sample),receivable,USD,600000,2027-01-20
+INV-1002,Globex Trading (sample),receivable,USD,400000,2027-02-15
+INV-1003,Initech Exports (sample),receivable,USD,5000000,2027-04-10
+INV-1004,Umbrella Retail (sample),receivable,USD,800000,2027-07-15
+INV-2001,Nordic Parts (sample),payable,EUR,500000,2027-01-30
+INV-2002,Rhine Supplies (sample),payable,EUR,300000,2027-04-25
+INV-3001,London Retail (sample),receivable,GBP,250000,2027-02-05

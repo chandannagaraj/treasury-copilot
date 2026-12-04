@@ -1,0 +1,6 @@
+hedge_id,direction,currency,amount,maturity_date,bank
+H-001,sell,USD,600000,2027-01-25,Bank A (sample)
+H-002,sell,USD,1500000,2027-04-12,Bank B (sample)
+H-003,buy,EUR,450000,2027-02-01,Bank A (sample)
+H-004,buy,EUR,100000,2027-05-01,Bank C (sample)
+H-005,sell,GBP,300000,2027-02-08,Bank B (sample)

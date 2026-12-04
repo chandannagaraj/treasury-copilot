@@ -1,0 +1,13 @@
+# One command to build and run everything:  docker compose up --build
+services:
+  treasury-copilot:
+    build: .
+    ports:
+      - "8501:8501"        # your PC's port 8501 -> the container's port 8501
+    env_file:
+      - .env               # API key and model names, read from YOUR machine
+    volumes:
+      - treasury_state:/app/state   # audit trail, keys and policy index survive restarts
+
+volumes:
+  treasury_state:

@@ -1,0 +1,12 @@
+# Secrets - never upload
+.env
+keys/
+
+# Environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Generated at run time (rebuild with: python ingest.py)
+chroma_db/
+*.db
