@@ -4,6 +4,7 @@ All numbers in the app are calculated here. The AI is only allowed to
 explain them later, never to calculate them.
 """
 import csv
+import json
 from collections import defaultdict
 from datetime import date, datetime
 from pathlib import Path
@@ -15,13 +16,28 @@ DATA_DIR = Path("data")
 FX_TO_INR = {"USD": 90.0, "EUR": 98.0, "GBP": 114.0}
 CRORE = 10_000_000
 
+
+def load_buckets():
+    """Load hedge-ratio bucket rules from policies/fx_hedging.json."""
+    with open(Path("policies") / "fx_hedging.json", encoding="utf-8") as f:
+        data = json.load(f)
+        buckets = []
+        for b in data["buckets"]:
+            buckets.append((
+                b["label"],
+                b["first_day"],
+                b["last_day"],
+                b["min_ratio"],
+                b["max_ratio"],
+            ))
+
+    return buckets
+
+
+
 # Hedge-ratio rules, copied from policies/fx_hedging_policy.md (section 2)
 # (label, first day, last day, minimum ratio, maximum ratio)
-BUCKETS = [
-    ("0-90 days", 0, 90, 0.80, 1.00),
-    ("91-180 days", 91, 180, 0.50, 0.80),
-    ("over 180 days", 181, 100_000, 0.00, 0.50),
-]
+BUCKETS = load_buckets()
 
 # A receivable is protected by selling the currency forward;
 # a payable is protected by buying it forward.

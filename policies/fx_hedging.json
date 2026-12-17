@@ -1,0 +1,8 @@
+{
+  "version": "2026-12",
+  "buckets": [
+    {"label": "0-90 days", "first_day": 0, "last_day": 90, "min_ratio": 0.80, "max_ratio": 1.00},
+    {"label": "91-180 days", "first_day": 91, "last_day": 180, "min_ratio": 0.50, "max_ratio": 0.80},
+    {"label": "over 180 days", "first_day": 181, "last_day": 100000, "min_ratio": 0.00, "max_ratio": 0.50}
+  ]
+}
